@@ -1,6 +1,11 @@
 import json
 from pathlib import Path
 import requests
+import logging
+from .common import (bronze_path, save_json, setup_logging)
+
+
+log = logging.getLogger(__name__)
 
 BASE = "https://api.jolpi.ca/ergast/f1"
 
@@ -10,36 +15,28 @@ def fetch_jolpica(path):
     response = requests.get(f"{BASE}/{path}", params={"limit": 100}, timeout=30)
     response.raise_for_status()
     return response.json()
-
-
-def save_json(data, path):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2))
     
     
 def ingest(path, output_path):
+    
     if Path(output_path).exists():
-        print(f"Skipping {output_path}, already exists")
+        log.info("Skipping %s, already exists", output_path) 
         return
+    
     data = fetch_jolpica(path)
     save_json(data, output_path)  
-    print(f"Saved {output_path}")  
+    log.info("Saved %s", output_path)  
 
 
 if __name__ == "__main__":
+    setup_logging()
+    
     rounds = [1, 8, 12, 16]
 
     for round_ in rounds:
         for dataset in ["results", "pitstops"]:
             path = f"2024/{round_}/{dataset}.json"
-            output_path = (
-                f"storage/bronze/jolpica/{dataset}/season=2024/"
-                f"round={round_:02d}/{dataset}.json"
-            )
+            output_path = bronze_path("fastf1", dataset, season="2024", round_=round_, session="R", driver=None, filename=dataset)
             ingest(path, output_path)
 
-    ingest(
-        "2024/circuits.json",
-        "storage/bronze/jolpica/circuits/season=2024/circuits.json",
-    )
+    ingest("2024/circuits.json","storage/bronze/jolpica/circuits/season=2024/circuits.json")

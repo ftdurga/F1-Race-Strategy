@@ -36,7 +36,7 @@ if __name__ == "__main__":
     for round_ in rounds:
         for dataset in ["results", "pitstops"]:
             path = f"2024/{round_}/{dataset}.json"
-            output_path = bronze_path("fastf1", dataset, season="2024", round_=round_, session="R", driver=None, filename=dataset)
+            output_path = bronze_path("jolpica", dataset, season="2024", round_=round_, session="R", driver=None, filename=dataset)
             ingest(path, output_path)
 
     ingest("2024/circuits.json","storage/bronze/jolpica/circuits/season=2024/circuits.json")

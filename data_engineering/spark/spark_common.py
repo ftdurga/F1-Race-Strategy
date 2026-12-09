@@ -6,5 +6,6 @@ def get_spark(app_name="f1-pipeline"):
         SparkSession.builder
         .appName(app_name)
         .master("local[*]")
+        .config("spark.sql.shuffle.partitions", "8")
         .getOrCreate()
     )

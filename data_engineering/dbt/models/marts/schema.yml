@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_driver
+    columns:
+      - name: driver_id
+        tests: [unique, not_null]
+      - name: driver_code
+        tests: [unique, not_null]
+
+  - name: dim_circuit
+    columns:
+      - name: circuit_id
+        tests: [unique, not_null]
+      - name: race_name
+        tests: [not_null]
+
+  - name: fact_lap
+    columns:
+      - name: driver_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_driver')
+              field: driver_id
+      - name: compound
+        tests:
+          - accepted_values:
+              values: ['SOFT', 'MEDIUM', 'HARD', 'INTERMEDIATE', 'WET']
+              config:
+                where: "compound is not null"

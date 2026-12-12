@@ -1,0 +1,13 @@
+name: f1
+version: "1.0"
+config-version: 2
+profile: f1
+
+model-paths: ["models"]
+
+models:
+  f1:
+    staging:
+      +materialized: table
+    marts:
+      +materialized: table

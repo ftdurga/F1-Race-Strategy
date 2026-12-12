@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: silver
+    meta:
+      external_location: "../../storage/silver/{name}/**/*.parquet"
+    tables:
+      - name: laps
+      - name: results
+      - name: weather

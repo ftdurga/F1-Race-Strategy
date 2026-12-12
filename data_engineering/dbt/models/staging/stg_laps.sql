@@ -1,0 +1,1 @@
+select * from read_parquet('../../storage/silver/laps/**/*.parquet', hive_partitioning = true)

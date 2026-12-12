@@ -1,0 +1,16 @@
+# my notes
+notes.txt
+
+# packages
+.env
+storage/
+.fastf1-cache/
+__pycache__
+venv/
+.ipynb_checkpoints
+*.tmp
+data_engineering/dbt/target/
+data_engineering/dbt/logs/
+data_engineering/dbt/.user.yml
+*.duckdb
+*.log

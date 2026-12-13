@@ -1,0 +1,49 @@
+:root {
+  --red: #e10600;
+  --red-dim: #8a0400;
+  --bg: #0b0b10;
+  --panel: #15151e;
+  --panel-2: #1c1c27;
+  --line: #2a2a37;
+  --text: #f2f3f5;
+  --text-2: #9aa0ad;
+  --purple: #a43cff;
+  --green: #00d46a;
+  color-scheme: dark;
+  font-family: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  /* carbon-fibre weave */
+  background-image:
+    radial-gradient(ellipse at 80% -10%, rgba(225, 6, 0, 0.16), transparent 55%),
+    linear-gradient(27deg, #0d0d13 5px, transparent 5px),
+    linear-gradient(207deg, #0d0d13 5px, transparent 5px),
+    linear-gradient(27deg, #111118 5px, transparent 5px),
+    linear-gradient(207deg, #111118 5px, transparent 5px),
+    linear-gradient(90deg, #0e0e14 10px, transparent 10px),
+    linear-gradient(#0f0f15 25%, #0c0c12 25%, #0c0c12 50%, transparent 50%, transparent 75%, #121219 75%, #121219);
+  background-size: 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+  background-position: 0 0, 0 5px, 10px 0, 0 10px, 10px 5px, 0 0, 0 0;
+  background-attachment: fixed;
+}
+
+button, input, select { font: inherit; }
+
+::selection { background: var(--red); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b0b10; }
+::-webkit-scrollbar-thumb { background: #2a2a37; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

@@ -1,0 +1,9 @@
+venv/
+node_modules/
+.fastf1-cache/
+storage/bronze/
+storage/silver/laps
+storage/silver/weather
+storage/silver/results
+.git/
+frontend/node_modules/

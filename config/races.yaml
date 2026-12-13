@@ -1,0 +1,14 @@
+jolpica:
+  base_url: "https://api.jolpi.ca/ergast/f1"
+  page_limit: 100
+  sleep_seconds: 0.5
+  max_retries: 4
+
+storage:
+  bronze_dir: "storage/bronze"
+
+races:
+  - {season: 2024, round: 1,  event: "Bahrain",  session: "R"}
+  - {season: 2024, round: 8,  event: "Monaco",   session: "R"}
+  - {season: 2024, round: 12, event: "British",  session: "R"}
+  - {season: 2024, round: 16, event: "Italian",  session: "R"}
